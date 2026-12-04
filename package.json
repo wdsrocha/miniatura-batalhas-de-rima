@@ -23,7 +23,7 @@
     "heic-to": "^1.5.2",
     "html-to-image": "^1.11.11",
     "next": "14.2.35",
-    "postcss": "8.4.23",
+    "postcss": "8.5.33",
     "react": "18.2.0",
     "react-colorful": "^5.6.1",
     "react-dom": "18.2.0",
@@ -34,14 +34,18 @@
   },
   "devDependencies": {
     "@tailwindcss/forms": "^0.5.3",
-    "@trivago/prettier-plugin-sort-imports": "^4.1.1",
+    "@trivago/prettier-plugin-sort-imports": "^4.3.0",
     "cy-verify-downloads": "^0.1.15",
-    "cypress": "^12.17.2",
+    "cypress": "^13.17.0",
     "prettier": "^2.8.8",
     "prettier-plugin-tailwindcss": "^0.2.7"
   },
   "resolutions": {
     "@typescript-eslint/parser": "^7.18.0",
-    "@typescript-eslint/eslint-plugin": "^7.18.0"
+    "@typescript-eslint/eslint-plugin": "^7.18.0",
+    "**/postcss": "8.5.33",
+    "**/@tailwindcss/typography/postcss-selector-parser": "^6.1.5",
+    "**/@next/eslint-plugin-next/glob": "^10.5.0",
+    "**/@cypress/request/qs": "^6.16.1"
   }
 }
