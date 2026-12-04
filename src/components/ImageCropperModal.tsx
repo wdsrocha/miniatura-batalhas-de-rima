@@ -51,7 +51,7 @@ export const ImageCropperModal = (props: Props) => {
         </Transition.Child>
 
         <div className="fixed inset-0 z-10 overflow-y-auto">
-          <div className="flex h-full min-h-full items-end justify-center border-4 border-blue-500 px-4 py-32 text-center sm:items-center sm:py-4">
+          <div className="flex h-full min-h-full items-end justify-center px-4 py-32 text-center sm:items-center sm:py-4">
             <Transition.Child
               as={Fragment}
               enter="transition-[opacity,transform] duration-300 ease-out-strong"
