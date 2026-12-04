@@ -185,7 +185,7 @@ export default function EditorPage() {
               id="startimage"
               handleFiles={handleFiles}
               loading={isLoadingImage}
-              loadingLabel="Carregando imagem..."
+              loadingLabel="Carregando imagem…"
               label="Escolha uma imagem para começar"
             />
           </div>
@@ -227,7 +227,7 @@ export default function EditorPage() {
                   id="image"
                   handleFiles={handleFiles}
                   loading={isLoadingImage}
-                  loadingLabel="Carregando imagem..."
+                  loadingLabel="Carregando…"
                   label="Trocar imagem"
                 />
                 {imageFilename && (
@@ -281,7 +281,7 @@ export default function EditorPage() {
                   id="logo"
                   handleFiles={handleLogoFiles}
                   loading={isLoadingLogo}
-                  loadingLabel="Carregando logo..."
+                  loadingLabel="Carregando…"
                   label={logoFilename ? "Trocar logo" : "Adicionar logo"}
                 />
                 {logoFilename && (
