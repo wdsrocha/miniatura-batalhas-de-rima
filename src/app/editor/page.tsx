@@ -115,7 +115,9 @@ export default function EditorPage() {
       // but not expected. TODO: verify if I can trust this magic behavior
       const base64image = await toPng(thumbnailRef.current);
       const link = document.createElement("a");
-      link.download = `${slugify(title)}.png`;
+      // Sem título (ou só com emojis) o slug fica vazio e o navegador salvaria
+      // o arquivo como ".png" ou "png.png"
+      link.download = `${slugify(title) || "miniatura"}.png`;
       link.href = base64image;
       link.click();
 
