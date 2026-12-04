@@ -19,11 +19,11 @@
     "@vercel/og": "^0.5.4",
     "autoprefixer": "10.4.14",
     "classnames": "^2.3.2",
-    "eslint": "8.39.0",
-    "eslint-config-next": "13.3.1",
+    "eslint": "8.57.1",
+    "eslint-config-next": "14.2.35",
     "heic-to": "^1.5.2",
     "html-to-image": "^1.11.11",
-    "next": "13.3.1",
+    "next": "14.2.35",
     "postcss": "8.4.23",
     "react": "18.2.0",
     "react-colorful": "^5.6.1",
@@ -40,5 +40,9 @@
     "cypress": "^12.17.2",
     "prettier": "^2.8.8",
     "prettier-plugin-tailwindcss": "^0.2.7"
+  },
+  "resolutions": {
+    "@typescript-eslint/parser": "^7.18.0",
+    "@typescript-eslint/eslint-plugin": "^7.18.0"
   }
 }
