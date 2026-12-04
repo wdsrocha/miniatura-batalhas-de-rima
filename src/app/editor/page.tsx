@@ -36,7 +36,9 @@ const truncateFilename = (filename: string) => {
   const dot = filename.lastIndexOf(".");
   const extension =
     dot > 0 && filename.length - dot <= 6 ? filename.slice(dot) : "";
-  const base = Array.from(filename.slice(0, filename.length - extension.length));
+  const base = Array.from(
+    filename.slice(0, filename.length - extension.length)
+  );
   const room = MAX_FILENAME_LENGTH - extension.length - 1;
   const tail = Math.min(6, Math.floor(room / 3));
   return (
@@ -244,7 +246,7 @@ export default function EditorPage() {
                     <button
                       type="button"
                       className={cn(
-                        "inline-flex shrink-0 items-center rounded-md px-1 py-1 text-sm font-semibold text-white shadow-sm hover:bg-white/20",
+                        "pressable inline-flex shrink-0 items-center rounded-md px-1 py-1 text-sm font-semibold text-white shadow-sm hover:bg-white/20",
                         "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500"
                       )}
                       onClick={() => {
@@ -260,7 +262,7 @@ export default function EditorPage() {
                     <button
                       type="button"
                       className={cn(
-                        "inline-flex shrink-0 items-center rounded-md px-1 py-1 text-sm font-semibold text-white shadow-sm hover:bg-white/20",
+                        "pressable inline-flex shrink-0 items-center rounded-md px-1 py-1 text-sm font-semibold text-white shadow-sm hover:bg-white/20",
                         "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500"
                       )}
                       onClick={() => {
@@ -298,7 +300,7 @@ export default function EditorPage() {
                     <button
                       type="button"
                       className={cn(
-                        "inline-flex shrink-0 items-center rounded-md px-1 py-1 text-sm font-semibold text-white shadow-sm hover:bg-white/20",
+                        "pressable inline-flex shrink-0 items-center rounded-md px-1 py-1 text-sm font-semibold text-white shadow-sm hover:bg-white/20",
                         "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500"
                       )}
                       onClick={() => {
@@ -345,7 +347,7 @@ export default function EditorPage() {
 
             <button
               type="submit"
-              className="w-full rounded-md bg-indigo-500 px-3 py-2 text-sm font-semibold text-white shadow-sm hover:bg-indigo-400 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500"
+              className="pressable w-full rounded-md bg-indigo-500 px-3 py-2 text-sm font-semibold text-white shadow-sm hover:bg-indigo-400 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500"
               onClick={exportImage}
             >
               Salvar imagem
