@@ -11,6 +11,12 @@
     -webkit-text-size-adjust: 100%;
   }
 
+  /* Com uma imagem aberta no editor, puxar a página para baixo no celular
+     não recarrega (e não joga fora a imagem, que só existe na memória) */
+  html:has([data-editor-workspace]) {
+    overscroll-behavior-y: none;
+  }
+
   /* Controles respondem ao toque na hora: sem a espera de ~300ms que o
      navegador faz para ver se vem um segundo toque (zoom por toque duplo) */
   a,

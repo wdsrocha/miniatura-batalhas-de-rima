@@ -203,7 +203,10 @@ export default function EditorPage() {
   return (
     <>
       <Navbar path="editor" />
-      <main className="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
+      <main
+        data-editor-workspace
+        className="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8"
+      >
         <div className="flex flex-col items-center justify-around gap-y-8 lg:flex-row-reverse lg:items-start lg:gap-x-8">
           <Thumbnail
             ref={thumbnailRef}
