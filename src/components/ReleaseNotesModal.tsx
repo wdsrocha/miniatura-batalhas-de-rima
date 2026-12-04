@@ -34,10 +34,10 @@ export const ReleaseNotesModal = (props: Props) => {
       <Dialog className="relative z-10" onClose={props.onClose}>
         <Transition.Child
           as={Fragment}
-          enter="ease-out duration-300"
+          enter="duration-300 ease-out-strong"
           enterFrom="opacity-0"
           enterTo="opacity-100"
-          leave="ease-in duration-200"
+          leave="duration-200 ease-out-strong"
           leaveFrom="opacity-100"
           leaveTo="opacity-0"
         >
@@ -48,14 +48,14 @@ export const ReleaseNotesModal = (props: Props) => {
           <div className="flex min-h-full items-end justify-center p-4 text-center sm:items-center">
             <Transition.Child
               as={Fragment}
-              enter="ease-out duration-300"
-              enterFrom="opacity-0 translate-y-4 sm:translate-y-0 sm:scale-95"
+              enter="transition-[opacity,transform] duration-300 ease-out-strong"
+              enterFrom="opacity-0 motion-safe:translate-y-4 motion-safe:sm:translate-y-0 motion-safe:sm:scale-95"
               enterTo="opacity-100 translate-y-0 sm:scale-100"
-              leave="ease-in duration-200"
+              leave="transition-[opacity,transform] duration-200 ease-out-strong"
               leaveFrom="opacity-100 translate-y-0 sm:scale-100"
-              leaveTo="opacity-0 translate-y-4 sm:translate-y-0 sm:scale-95"
+              leaveTo="opacity-0 motion-safe:translate-y-4 motion-safe:sm:translate-y-0 motion-safe:sm:scale-95"
             >
-              <Dialog.Panel className="relative transform overflow-hidden rounded-lg bg-gray-800 px-4 pb-4 pt-5 text-left shadow-xl transition-all sm:my-8 sm:w-full sm:max-w-2xl sm:p-6">
+              <Dialog.Panel className="relative overflow-hidden rounded-lg bg-gray-800 px-4 pb-4 pt-5 text-left shadow-xl sm:my-8 sm:w-full sm:max-w-2xl sm:p-6">
                 <div>
                   <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-green-100">
                     <NewspaperIcon

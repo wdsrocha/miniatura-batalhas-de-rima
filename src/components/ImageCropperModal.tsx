@@ -40,10 +40,10 @@ export const ImageCropperModal = (props: Props) => {
       >
         <Transition.Child
           as={Fragment}
-          enter="ease-out duration-300"
+          enter="duration-300 ease-out-strong"
           enterFrom="opacity-0"
           enterTo="opacity-100"
-          leave="ease-in duration-200"
+          leave="duration-200 ease-out-strong"
           leaveFrom="opacity-100"
           leaveTo="opacity-0"
         >
@@ -54,14 +54,14 @@ export const ImageCropperModal = (props: Props) => {
           <div className="flex h-full min-h-full items-end justify-center border-4 border-blue-500 px-4 py-32 text-center sm:items-center sm:py-4">
             <Transition.Child
               as={Fragment}
-              enter="ease-out duration-300"
-              enterFrom="opacity-0 translate-y-4 sm:translate-y-0 sm:scale-95"
+              enter="transition-[opacity,transform] duration-300 ease-out-strong"
+              enterFrom="opacity-0 motion-safe:translate-y-4 motion-safe:sm:translate-y-0 motion-safe:sm:scale-95"
               enterTo="opacity-100 translate-y-0 sm:scale-100"
-              leave="ease-in duration-200"
+              leave="transition-[opacity,transform] duration-200 ease-out-strong"
               leaveFrom="opacity-100 translate-y-0 sm:scale-100"
-              leaveTo="opacity-0 translate-y-4 sm:translate-y-0 sm:scale-95"
+              leaveTo="opacity-0 motion-safe:translate-y-4 motion-safe:sm:translate-y-0 motion-safe:sm:scale-95"
             >
-              <Dialog.Panel className="relative flex h-full w-full transform flex-col space-y-4 overflow-hidden rounded-lg bg-gray-800 px-4 pb-4 pt-5 text-left shadow-xl transition-all sm:my-8 sm:w-full sm:space-y-6 sm:p-6">
+              <Dialog.Panel className="relative flex h-full w-full flex-col space-y-4 overflow-hidden rounded-lg bg-gray-800 px-4 pb-4 pt-5 text-left shadow-xl sm:my-8 sm:w-full sm:space-y-6 sm:p-6">
                 <Dialog.Title
                   as="h3"
                   className="grow-0 text-center text-base font-semibold leading-6 text-white sm:text-xl"
