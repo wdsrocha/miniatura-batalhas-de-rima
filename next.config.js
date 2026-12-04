@@ -1,8 +1,4 @@
 /** @type {import('next').NextConfig} */
-const nextConfig = {
-  images: {
-    domains: ["raw.githubusercontent.com"],
-  },
-};
+const nextConfig = {};
 
 module.exports = nextConfig;
