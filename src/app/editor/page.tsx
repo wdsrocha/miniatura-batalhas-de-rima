@@ -23,12 +23,29 @@ import cn from "classnames";
 import { toPng } from "html-to-image";
 import { useEffect, useRef, useState } from "react";
 
-const MAX_FILENAME_LENGTH = 20;
+const MAX_FILENAME_LENGTH = 24;
 
-const truncateFilename = (filename: string) =>
-  filename.length > MAX_FILENAME_LENGTH
-    ? filename.slice(0, MAX_FILENAME_LENGTH) + "..."
-    : filename;
+// Corta o nome no meio e preserva a extensão: nomes de foto costumam começar
+// iguais (IMG_2026...) e diferir no fim, então cortar o final esconderia
+// justamente a parte que distingue um arquivo do outro.
+const truncateFilename = (filename: string) => {
+  const chars = Array.from(filename);
+  if (chars.length <= MAX_FILENAME_LENGTH) {
+    return filename;
+  }
+  const dot = filename.lastIndexOf(".");
+  const extension =
+    dot > 0 && filename.length - dot <= 6 ? filename.slice(dot) : "";
+  const base = Array.from(filename.slice(0, filename.length - extension.length));
+  const room = MAX_FILENAME_LENGTH - extension.length - 1;
+  const tail = Math.min(6, Math.floor(room / 3));
+  return (
+    base.slice(0, room - tail).join("") +
+    "…" +
+    base.slice(base.length - tail).join("") +
+    extension
+  );
+};
 
 // https://gist.github.com/codeguy/6684588?permalink_comment_id=3361909#gistcomment-3361909
 const slugify = (s: string) =>
@@ -127,7 +144,7 @@ export default function EditorPage() {
     try {
       const dataUrl = await readImageFile(file);
       setImage(dataUrl);
-      setImageFilename(truncateFilename(file.name));
+      setImageFilename(file.name);
       setShowCropper(true);
     } catch (error) {
       console.error(error);
@@ -147,7 +164,7 @@ export default function EditorPage() {
     try {
       const dataUrl = await readImageFile(file);
       setLogo(dataUrl);
-      setLogoFilename(truncateFilename(file.name));
+      setLogoFilename(file.name);
     } catch (error) {
       console.error(error);
       showFileError();
@@ -202,8 +219,8 @@ export default function EditorPage() {
               event.preventDefault();
             }}
           >
-            <div className="items-top flex w-full space-x-8">
-              <div className="space-y-2">
+            <div className="flex w-full flex-wrap gap-x-8 gap-y-6">
+              <div className="min-w-0 space-y-2">
                 <Upload
                   id="image"
                   handleFiles={handleFiles}
@@ -212,14 +229,17 @@ export default function EditorPage() {
                   label="Trocar imagem"
                 />
                 {imageFilename && (
-                  <div className="flex items-center justify-start space-x-2">
-                    <p className="text-clip text-sm leading-6 text-gray-400">
-                      {imageFilename}
+                  <div className="flex min-w-0 items-center justify-start space-x-2">
+                    <p
+                      className="min-w-0 truncate text-sm leading-6 text-gray-400"
+                      title={imageFilename}
+                    >
+                      {truncateFilename(imageFilename)}
                     </p>
                     <button
                       type="button"
                       className={cn(
-                        "inline-flex items-center rounded-md px-1 py-1 text-sm font-semibold text-white shadow-sm hover:bg-white/20",
+                        "inline-flex shrink-0 items-center rounded-md px-1 py-1 text-sm font-semibold text-white shadow-sm hover:bg-white/20",
                         "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500"
                       )}
                       onClick={() => {
@@ -235,7 +255,7 @@ export default function EditorPage() {
                     <button
                       type="button"
                       className={cn(
-                        "inline-flex items-center rounded-md px-1 py-1 text-sm font-semibold text-white shadow-sm hover:bg-white/20",
+                        "inline-flex shrink-0 items-center rounded-md px-1 py-1 text-sm font-semibold text-white shadow-sm hover:bg-white/20",
                         "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500"
                       )}
                       onClick={() => {
@@ -253,8 +273,8 @@ export default function EditorPage() {
                   </div>
                 )}
               </div>
-              <div className="h-16 w-px bg-white/10"></div>
-              <div className="space-y-2">
+              <div className="hidden h-16 w-px bg-white/10 sm:block"></div>
+              <div className="min-w-0 space-y-2">
                 <Upload
                   id="logo"
                   handleFiles={handleLogoFiles}
@@ -263,14 +283,17 @@ export default function EditorPage() {
                   label={logoFilename ? "Trocar logo" : "Adicionar logo"}
                 />
                 {logoFilename && (
-                  <div className="flex items-center justify-start space-x-2">
-                    <p className="text-sm leading-6 text-gray-400">
-                      {logoFilename}
+                  <div className="flex min-w-0 items-center justify-start space-x-2">
+                    <p
+                      className="min-w-0 truncate text-sm leading-6 text-gray-400"
+                      title={logoFilename}
+                    >
+                      {truncateFilename(logoFilename)}
                     </p>
                     <button
                       type="button"
                       className={cn(
-                        "inline-flex items-center rounded-md px-1 py-1 text-sm font-semibold text-white shadow-sm hover:bg-white/20",
+                        "inline-flex shrink-0 items-center rounded-md px-1 py-1 text-sm font-semibold text-white shadow-sm hover:bg-white/20",
                         "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500"
                       )}
                       onClick={() => {
