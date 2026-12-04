@@ -18,6 +18,13 @@ module.exports = {
         Verde: "#28e428",
         Amarelo: "#fef726",
       },
+      transitionTimingFunction: {
+        // Curvas fortes para interface: as do CSS (ease-out etc.) são fracas
+        // demais e deixam a animação com cara de lenta
+        "out-strong": "cubic-bezier(0.23, 1, 0.32, 1)",
+        // Curva de gaveta no estilo iOS (do Ionic)
+        drawer: "cubic-bezier(0.32, 0.72, 0, 1)",
+      },
       backgroundImage: {
         "gradient-radial": "radial-gradient(var(--tw-gradient-stops))",
         "gradient-conic":
