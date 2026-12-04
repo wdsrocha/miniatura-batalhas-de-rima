@@ -74,7 +74,7 @@ export const FailToast = (props: Props) => {
                         props.setShow(false);
                       }}
                     >
-                      <span className="sr-only">Close</span>
+                      <span className="sr-only">Fechar</span>
                       <XMarkIcon className="h-5 w-5" aria-hidden="true" />
                     </button>
                   </div>

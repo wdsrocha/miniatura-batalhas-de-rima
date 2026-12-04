@@ -68,7 +68,7 @@ export default function Home() {
       {/* Footer */}
       <footer className="bg-gray-900" aria-labelledby="footer-heading">
         <h2 id="footer-heading" className="sr-only">
-          Footer
+          Rodapé
         </h2>
         <div className="mx-auto max-w-7xl px-6 pb-8 pt-16 sm:pt-24 lg:px-8 lg:pt-32">
           <div className="border-t border-white/10 pt-8">
