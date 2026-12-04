@@ -36,7 +36,7 @@ export const Upload = (props: Props) => {
           tabIndex={0}
           onKeyDown={handleKeyDown}
           className={cn(
-            "inline-flex items-center gap-x-1.5 rounded-md bg-white/10 px-2.5 py-1.5 text-sm font-semibold text-white shadow-sm",
+            "inline-flex items-center gap-x-1.5 whitespace-nowrap rounded-md bg-white/10 px-2.5 py-1.5 text-sm font-semibold text-white shadow-sm",
             props.loading ? "cursor-wait opacity-70" : "hover:bg-white/20",
             "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500"
           )}
