@@ -1,3 +1,43 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+@layer base {
+  html {
+    /* Sem o flash cinza/azul que o Safari e o Chrome do celular pintam por
+       cima de qualquer elemento tocado; os botões têm o próprio :active */
+    -webkit-tap-highlight-color: transparent;
+    /* Sem aumento automático de fonte ao girar o celular */
+    -webkit-text-size-adjust: 100%;
+  }
+
+  /* Controles respondem ao toque na hora: sem a espera de ~300ms que o
+     navegador faz para ver se vem um segundo toque (zoom por toque duplo) */
+  a,
+  button,
+  label,
+  [role="button"],
+  [role="radio"] {
+    touch-action: manipulation;
+  }
+
+  /* Segurar o dedo num botão não seleciona o texto dele. Só em controles:
+     textos de conteúdo continuam selecionáveis */
+  button,
+  [role="button"],
+  [role="radio"] {
+    -webkit-user-select: none;
+    user-select: none;
+  }
+
+  /* O iOS dá zoom na página ao focar um campo com fonte menor que 16px e
+     não volta ao sair dele. O !important é para vencer utilitários como
+     sm:text-sm (iPads passam do breakpoint sm) */
+  @media (pointer: coarse) {
+    input,
+    textarea,
+    select {
+      font-size: max(16px, 1em) !important;
+    }
+  }
+}
