@@ -34,10 +34,10 @@ export const FailToast = (props: Props) => {
           <Transition
             show={props.show}
             as={Fragment}
-            enter="transform ease-out duration-300 transition"
-            enterFrom="translate-y-2 opacity-0 sm:translate-y-0 sm:translate-x-2"
+            enter="transition-[opacity,transform] duration-300 ease-out-strong"
+            enterFrom="opacity-0 motion-safe:translate-y-2 motion-safe:sm:translate-x-2 motion-safe:sm:translate-y-0"
             enterTo="translate-y-0 opacity-100 sm:translate-x-0"
-            leave="transition ease-in duration-100"
+            leave="transition-opacity duration-150 ease-out-strong"
             leaveFrom="opacity-100"
             leaveTo="opacity-0"
           >

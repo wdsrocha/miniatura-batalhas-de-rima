@@ -29,12 +29,12 @@ export function SlideOver(props: Props) {
         <div className="fixed inset-x-0 bottom-0 flex max-h-[calc(100dvh-2rem)]">
           <Transition.Child
             as={Fragment}
-            enter="transition-transform duration-500 ease-drawer"
-            enterFrom="translate-y-full"
-            enterTo="translate-y-0"
-            leave="transition-transform duration-300 ease-drawer"
-            leaveFrom="translate-y-0"
-            leaveTo="translate-y-full"
+            enter="transition-[opacity,transform] duration-500 ease-drawer"
+            enterFrom="motion-safe:translate-y-full motion-reduce:opacity-0"
+            enterTo="translate-y-0 opacity-100"
+            leave="transition-[opacity,transform] duration-300 ease-drawer"
+            leaveFrom="translate-y-0 opacity-100"
+            leaveTo="motion-safe:translate-y-full motion-reduce:opacity-0"
           >
             <Dialog.Panel className="flex w-full flex-col rounded-t-xl bg-gray-700 shadow-xl">
               <div className="flex items-center justify-between px-4 pt-4 sm:px-6">
