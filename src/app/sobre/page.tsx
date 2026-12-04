@@ -10,7 +10,7 @@ export default function AboutPage() {
           <h1>Miniatura de Vídeo para Batalhas de Rima</h1>
           <p>
             Todas as semanas centenas de batalhas de rima acontecem no Brasil e
-            uma parte consideravel destas batalhas são postadas no YouTube. Como
+            uma parte considerável destas batalhas são postadas no YouTube. Como
             membro da organização de uma batalha (
             <a href="https://instagram.com/batalhadamalta/">@batalhadamalta</a>
             ), sei que é trabalhoso gerar boas miniaturas/thumbnails para
@@ -23,7 +23,7 @@ export default function AboutPage() {
             mais acessíveis para organizações de batalhas, pois nem todas
             possuem tempo ou recursos para elaborar um bom design. Além disso, o
             site também ajuda a agilizar o processo para organizações que já
-            publicam os vídeos com suas própias miniaturas.
+            publicam os vídeos com suas próprias miniaturas.
           </p>
           <p>
             Por exemplo, com uma breve busca no YouTube é possível notar o

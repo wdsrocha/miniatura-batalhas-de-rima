@@ -10,8 +10,8 @@ export default function AboutPage() {
           <h1 className="">Fala comigo</h1>
           <p className="">
             Este é um projeto pequeno, cuidado por apenas uma pessoa. Fique à
-            vontade para deixar comentários, sugerir melhorias, reprotar bugs ou
-            qualquer outra coisa diratamente comigo:
+            vontade para deixar comentários, sugerir melhorias, reportar bugs ou
+            qualquer outra coisa diretamente comigo:
           </p>
         </article>
         <dl className="mt-10 space-y-4 text-base leading-7 text-gray-300">
