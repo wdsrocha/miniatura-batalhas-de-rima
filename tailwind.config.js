@@ -1,5 +1,11 @@
 /** @type {import('tailwindcss').Config} */
 module.exports = {
+  future: {
+    // `hover:` só vale em dispositivos com mouse. Sem isso, no celular o
+    // primeiro toque aplica o :hover e ele fica "grudado" até tocar em outro
+    // lugar.
+    hoverOnlyWhenSupported: true,
+  },
   content: ["./src/**/*.{js,ts,jsx,tsx,mdx}"],
   theme: {
     extend: {
