@@ -39,6 +39,8 @@ export default function AboutPage() {
           </p>
           <p>
             <img
+              width={731}
+              height={425}
               src="https://raw.githubusercontent.com/wdsrocha/miniatura-batalhas-de-rima/main/docs/images/miniaturas-do-youtube.png"
               alt="Miniaturas encontradas no YouTube"
             />
@@ -49,8 +51,10 @@ export default function AboutPage() {
           </p>
           <p>
             <img
+              // Proporção real do arquivo (2116 × 960): com 400 × 400 o
+              // navegador reservava um quadrado e encolhia ao carregar
               width={400}
-              height={400}
+              height={181}
               src="https://raw.githubusercontent.com/wdsrocha/miniatura-batalhas-de-rima/main/docs/images/miniatura-gerada.jpeg"
               alt="Miniatura gerada pela aplicação"
             />
