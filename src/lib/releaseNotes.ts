@@ -22,6 +22,13 @@ interface ReleaseNote {
 
 export const releaseNotes: ReleaseNote[] = [
   {
+    date: "2026-12-04",
+    notes: [
+      "Site atualizado com as últimas correções de segurança 🔒",
+      "Diversas melhorias de usabilidade e animações mais suaves ✨",
+    ],
+  },
+  {
     date: "2026-08-27",
     notes: [
       "Agora é possível usar fotos tiradas no iPhone (formato HEIC) direto no editor, sem precisar converter antes. 📱",
