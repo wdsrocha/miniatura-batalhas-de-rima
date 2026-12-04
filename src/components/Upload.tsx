@@ -49,7 +49,29 @@ export const Upload = (props: Props) => {
           ) : (
             <ArrowUpTrayIcon className="-ml-0.5 h-5 w-5" aria-hidden="true" />
           )}
-          {props.loading ? props.loadingLabel ?? "Carregando..." : props.label}
+          {/* Os dois textos ocupam a mesma célula do grid, então o botão já
+              nasce com a largura do maior e não muda de tamanho (nem empurra
+              o que está ao lado) quando entra e sai do carregamento */}
+          <span className="grid justify-items-start">
+            <span
+              className={cn(
+                "col-start-1 row-start-1",
+                props.loading && "invisible"
+              )}
+              aria-hidden={props.loading}
+            >
+              {props.label}
+            </span>
+            <span
+              className={cn(
+                "col-start-1 row-start-1",
+                !props.loading && "invisible"
+              )}
+              aria-hidden={!props.loading}
+            >
+              {props.loadingLabel ?? "Carregando…"}
+            </span>
+          </span>
         </span>
       </label>
       <input
