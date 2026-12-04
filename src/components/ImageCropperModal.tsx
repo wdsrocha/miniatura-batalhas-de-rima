@@ -83,7 +83,7 @@ export const ImageCropperModal = (props: Props) => {
                 </div>
                 <button
                   type="button"
-                  className="inline-flex w-full grow-0 justify-center rounded-md bg-indigo-600 px-3 py-2 text-sm font-semibold text-white shadow-sm hover:bg-indigo-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 md:mx-auto md:w-64"
+                  className="pressable inline-flex w-full grow-0 justify-center rounded-md bg-indigo-600 px-3 py-2 text-sm font-semibold text-white shadow-sm hover:bg-indigo-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 md:mx-auto md:w-64"
                   onClick={saveAndClose}
                 >
                   Salvar

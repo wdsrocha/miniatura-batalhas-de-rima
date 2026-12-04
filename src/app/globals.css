@@ -47,3 +47,19 @@
     }
   }
 }
+
+@layer components {
+  /* Resposta ao toque/clique no instante em que o dedo encosta, não quando
+     solta: o botão afunda levemente. Sem escala com movimento reduzido. */
+  .pressable {
+    transition: transform 160ms cubic-bezier(0.23, 1, 0.32, 1);
+  }
+  .pressable:active {
+    transform: scale(0.97);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .pressable:active {
+      transform: none;
+    }
+  }
+}
