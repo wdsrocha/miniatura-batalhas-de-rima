@@ -39,7 +39,7 @@ export const PartnerBattles = () => (
             <span className="mt-4 text-sm font-semibold leading-5 text-white [text-wrap:balance]">
               {partner.name}
             </span>
-            <span className="mt-2 flex items-center" title={STATES[partner.uf]}>
+            <span className="mt-auto flex items-center pt-2" title={STATES[partner.uf]}>
               <Image
                 src={flagSrc(partner.uf)}
                 alt=""
