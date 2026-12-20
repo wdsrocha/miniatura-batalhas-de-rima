@@ -116,3 +116,32 @@ export const youtubeUrl = (partner: Partner) =>
 export const logoSrc = (partner: Partner) => `/images/batalhas/${partner.logo}`;
 
 export const flagSrc = (uf: UF) => `/images/bandeiras/${uf.toLowerCase()}.png`;
+
+/**
+ * Reordena a lista para não juntar batalhas do mesmo estado: a cada passo
+ * pega a próxima batalha do estado que mais tem batalhas sobrando, sem
+ * repetir o estado da anterior. Com 4 do AM e 3 de outros estados sai
+ * AM, DF, AM, RJ, AM, RO, AM. Dentro de cada estado a ordem da lista é
+ * mantida.
+ */
+export const interleaveByState = (list: Partner[]): Partner[] => {
+  const groups = new Map<UF, Partner[]>();
+  for (const partner of list) {
+    groups.set(partner.uf, [...(groups.get(partner.uf) ?? []), partner]);
+  }
+
+  const result: Partner[] = [];
+  let previous: UF | undefined;
+  while (result.length < list.length) {
+    const candidates = Array.from(groups.entries()).filter(
+      ([, rest]) => rest.length > 0
+    );
+    // Maior grupo primeiro; em empate, o estado que aparece antes na lista
+    const sorted = candidates.sort((a, b) => b[1].length - a[1].length);
+    const [uf, rest] =
+      sorted.find(([state]) => state !== previous) ?? sorted[0];
+    result.push(rest.shift()!);
+    previous = uf;
+  }
+  return result;
+};
