@@ -49,20 +49,16 @@
 }
 
 @layer components {
-  /* Faixa de batalhas parceiras: a lista vem duplicada, então andar metade
-     da largura cai exatamente no começo da cópia e o laço não tem emenda */
-  .partner-marquee {
-    animation: partner-marquee 60s linear infinite;
-  }
-  @keyframes partner-marquee {
-    to {
-      transform: translateX(-50%);
-    }
+  /* Faixa de batalhas parceiras: quem move é o JavaScript (PartnerBattles),
+     para dar para arrastar. A lista vem duplicada, então andar uma volta
+     cai exatamente no começo da cópia e o laço não tem emenda. */
+  /* Durante o arrasto o item não "afunda" como num clique */
+  [data-dragging] .pressable:active {
+    transform: none;
   }
   /* Com movimento reduzido: sem animação, só a lista uma vez, em linhas */
   @media (prefers-reduced-motion: reduce) {
     .partner-marquee {
-      animation: none;
       width: auto;
       flex-wrap: wrap;
       justify-content: center;
