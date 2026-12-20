@@ -22,6 +22,12 @@ interface ReleaseNote {
 
 export const releaseNotes: ReleaseNote[] = [
   {
+    date: "2026-12-20",
+    notes: [
+      "Corrigido o bug que fazia a imagem sair preta em alguns iPhones. Se algo der errado na hora de baixar, agora o site mostra um diagnóstico pra você me enviar 🤙",
+    ],
+  },
+  {
     date: "2026-12-04",
     notes: [
       "Site atualizado com as últimas correções de segurança 🔒",
