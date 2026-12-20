@@ -134,6 +134,7 @@ function useMarquee() {
 
     const onPointerDown = (e: PointerEvent) => {
       if (reduceMotion.matches || e.button !== 0) return;
+      suppressClick = false;
       pointerId = e.pointerId;
       startX = e.clientX;
       startOffset = offset;
@@ -164,9 +165,10 @@ function useMarquee() {
       dragging = false;
       delete viewport.dataset.dragging;
       // O clique que o navegador dispara logo depois de soltar não deve
-      // abrir o link
+      // abrir o link. A trava cai no próximo toque ou logo depois, para não
+      // engolir um clique de verdade.
       suppressClick = true;
-      setTimeout(() => (suppressClick = false), 0);
+      setTimeout(() => (suppressClick = false), 300);
       const first = samples[0];
       const lastSample = samples[samples.length - 1];
       const elapsed = lastSample.t - first.t;
@@ -214,7 +216,20 @@ function useMarquee() {
       if (e.pointerType === "mouse") hovering = true;
     };
     const onLeave = () => (hovering = false);
-    const onFocusIn = () => (focused = true);
+    // Item focado pelo teclado vai para o meio da faixa (e não fica cortado
+    // na borda, onde o navegador o deixaria)
+    const onFocusIn = (e: FocusEvent) => {
+      focused = true;
+      velocity = 0;
+      onScroll();
+      const target = e.target as HTMLElement;
+      const box = viewport.getBoundingClientRect();
+      const item = target.getBoundingClientRect();
+      offset = wrap(
+        offset + item.left + item.width / 2 - (box.left + box.width / 2)
+      );
+      paint();
+    };
     const onFocusOut = (e: FocusEvent) => {
       if (!viewport.contains(e.relatedTarget as Node)) focused = false;
     };
