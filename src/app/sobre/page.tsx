@@ -1,5 +1,6 @@
 /* eslint-disable @next/next/no-img-element */
 import { Navbar } from "@/components/Navbar";
+import { partners, youtubeUrl } from "@/lib/partners";
 
 export default function AboutPage() {
   return (
@@ -83,31 +84,16 @@ export default function AboutPage() {
             entrar na lista, é só me avisar.
           </p>
           <ul>
-            <li>
-              <a href="https://www.youtube.com/@batalhadamalta">
-                Batalha da Malta (antiga La Prata) - Manaus AM
-              </a>
-            </li>
-            <li>
-              <a href="https://www.youtube.com/@batalhadanova">
-                Batalha da Nova - Manaus AM
-              </a>
-            </li>
-            <li>
-              <a href="https://www.youtube.com/@batalhadadiversidade_am">
-                Batalha da Diversidade - Manaus AM
-              </a>
-            </li>
-            <li>
-              <a href="https://www.youtube.com/@batalhadovale2023">
-                Batalha do Vale - Manaus AM
-              </a>
-            </li>
-            <li>
-              <a href="https://www.youtube.com/@BatalhadaDimas-oy7pr">
-                Batalha da Dimas - Brasília DF
-              </a>
-            </li>
+            {partners.map((partner) => (
+              <li key={partner.youtube}>
+                <a href={youtubeUrl(partner)}>
+                  {partner.name}
+                  {partner.note && ` (${partner.note})`} -{" "}
+                  {partner.city && `${partner.city} `}
+                  {partner.uf}
+                </a>
+              </li>
+            ))}
           </ul>
         </article>
       </main>
