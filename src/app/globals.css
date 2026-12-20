@@ -49,6 +49,31 @@
 }
 
 @layer components {
+  /* Faixa de batalhas parceiras: a lista vem duplicada, então andar metade
+     da largura cai exatamente no começo da cópia e o laço não tem emenda */
+  .partner-marquee {
+    animation: partner-marquee 60s linear infinite;
+  }
+  @keyframes partner-marquee {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+  /* Com movimento reduzido: sem animação, só a lista uma vez, em linhas */
+  @media (prefers-reduced-motion: reduce) {
+    .partner-marquee {
+      animation: none;
+      width: auto;
+      flex-wrap: wrap;
+      justify-content: center;
+      row-gap: 0.75rem;
+      padding-inline: 1.5rem;
+    }
+    .partner-marquee > [aria-hidden="true"] {
+      display: none;
+    }
+  }
+
   /* Resposta ao toque/clique no instante em que o dedo encosta, não quando
      solta: o botão afunda levemente. Sem escala com movimento reduzido. */
   .pressable {
