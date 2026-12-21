@@ -1,6 +1,7 @@
 "use client";
 
 import demo from "../../public/images/demo.png";
+import { PartnerBattles } from "@/components/PartnerBattles";
 import { contacts } from "@/lib/contact";
 import Image from "next/image";
 import Balancer, { Provider } from "react-wrap-balancer";
@@ -63,6 +64,8 @@ export default function Home() {
             </div>
           </div>
         </div>
+
+        <PartnerBattles />
       </main>
 
       {/* Footer */}
