@@ -45,7 +45,7 @@ export const contacts: Contact[] = [
   },
   {
     name: "GitHub",
-    href: "https://github.com/wdsrocha/miniaturas-batalha-de-rima/",
+    href: "https://github.com/wdsrocha/miniatura-batalhas-de-rima/",
     description: "@wdsrocha (para programadores)",
     icon: (props) => (
       <svg fill="currentColor" viewBox="0 0 24 24" {...props}>
