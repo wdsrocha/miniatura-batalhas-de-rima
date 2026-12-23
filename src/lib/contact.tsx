@@ -1,4 +1,4 @@
-import { ReactNode, SVGProps } from "react";
+import { JSX, ReactNode, SVGProps } from "react";
 
 type IconProps = JSX.IntrinsicAttributes & SVGProps<SVGSVGElement>;
 
